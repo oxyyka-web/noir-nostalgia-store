@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOIR & NOSTALGIA | Timeless Essentials</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,800;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Interactive Studio Spotlight Layer -->
+  <div class="studio-spotlight"></div>
+
+  <div class="noise"></div>
+
+  <nav class="navbar">
+    <div class="nav-left">
+      <!-- Removed left links to keep design minimal -->
+    </div>
+    <a href="index.html" class="nav-logo" style="text-decoration:none; color:inherit;">
+      NOIR &<br>NOSTALGIA
+    </a>
+    <div class="nav-right">
+      <a href="#" class="nav-link account-btn">Account</a>
+      <a href="#" class="nav-link cart-btn">Cart (0)</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-bg">
+        <img src="assets/hero_bg.png" alt="Hero Background">
+    </div>
+    <div class="hero-content">
+      <h1 class="hero-title">Timeless<br><i>curation</i></h1>
+      <p class="hero-subtitle">Tech, classic fashion, and lifestyle items curated for the modern connoisseur.</p>
+      <a href="#collection" class="btn btn-primary magnetic">Explore Collection</a>
+    </div>
+  </header>
+
+  <div class="marquee-container">
+    <div class="marquee">
+      <span> PREMIUM QUALITY · ENDLESS STYLE · VINTAGE COLLECTION · CLASSIC NOSTALGIA ·</span>
+      <span> PREMIUM QUALITY · ENDLESS STYLE · VINTAGE COLLECTION · CLASSIC NOSTALGIA ·</span>
+    </div>
+  </div>
+
+  <section id="collection" class="section collection">
+    <div class="section-header">
+      <h2 class="section-title reveal-up">Curated Selection</h2>
+      <a href="#" id="view-all-btn" class="link-arrow reveal-up">View All Products &rarr;</a>
+    </div>
+    
+    <div class="grid" id="homepage-grid">
+      <!-- Products rendered dynamically by JS -->
+    </div>
+  </section>
+
+  <section class="section philosophy">
+    <div class="philosophy-grid">
+      <div class="philosophy-text reveal-up">
+        <h2 class="title-large">A nod to<br>the past.</h2>
+        <p>We believe in objects that outlive trends. Our curated collection focuses on high-quality materials, exceptional craftsmanship, and designs that endure over generations.</p>
+        <p>From tactile mechanical tools to timeless leather goods, discover products that tell a story.</p>
+        <a href="#" class="btn btn-secondary story-btn">Read Our Story</a>
+      </div>
+      <div class="philosophy-image reveal-up curtain-reveal d-delay-1">
+        <img src="assets/fashion.png" alt="Retro fashion aesthetic">
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-col reveal-up">
+        <h4>Subscribe</h4>
+        <p>Join our newsletter for exclusive access to vintage drops.</p>
+        <form class="newsletter-form" id="subscribe-form">
+          <input type="email" placeholder="Email Address" required>
+          <button type="submit" class="magnetic">&rarr;</button>
+        </form>
+      </div>
+      <div class="footer-col reveal-up d-delay-1">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#" class="store-btn-footer">Vintage Tech</a></li>
+          <li><a href="#" class="store-btn-footer">Classic Fashion</a></li>
+          <li><a href="#" class="store-btn-footer">Watches</a></li>
+          <li><a href="#" class="store-btn-footer">Accessories</a></li>
+        </ul>
+      </div>
+      <div class="footer-col reveal-up d-delay-2">
+        <h4>About</h4>
+        <ul>
+          <li><a href="#" class="story-btn-footer">Our Story</a></li>
+          <li><a href="#" class="coming-soon-btn">Journal</a></li>
+          <li><a href="#" class="coming-soon-btn">Contact</a></li>
+          <li><a href="#" class="coming-soon-btn">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom reveal-up">
+      <p>&copy; 2026 NOIR & NOSTALGIA. All rights reserved.</p>
+      <div class="footer-logo">N&N</div>
+    </div>
+  </footer>
+
+  <!-- Modals & Overlays -->
+  <div id="cart-sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <h3>Your Cart</h3>
+      <button class="close-btn" id="close-cart">&times;</button>
+    </div>
+    <div class="sidebar-content" id="cart-items" data-lenis-prevent="true">
+      <p class="empty-msg">Your cart is empty.</p>
+    </div>
+    <div class="sidebar-footer">
+      <div class="cart-subtotal">
+        <span>Subtotal</span>
+        <span id="cart-subtotal-val">$0</span>
+      </div>
+      <a href="#" class="btn btn-primary magnetic" id="checkout-btn" style="width:100%; text-align:center;">Checkout</a>
+    </div>
+  </div>
+
+  <div id="account-modal" class="modal">
+    <div class="modal-content">
+      <button class="close-btn" id="close-account">&times;</button>
+      <h3>Sign In</h3>
+      <p>Access your curated collection.</p>
+      <form class="account-form">
+        <input type="email" placeholder="Email Address" required>
+        <input type="password" placeholder="Password" required>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Login</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+  <div class="sidebar-overlay"></div>
+  
+  <div id="store-modal" class="product-modal" data-lenis-prevent="true">
+    <button class="close-btn" id="close-store" style="position: fixed; top: 2rem; right: 2rem; z-index: 10;">&times;</button>
+    <div class="section-header">
+      <h2 class="section-title">Full Collection</h2>
+    </div>
+    <div class="grid" id="store-grid">
+      <!-- JS injected elements -->
+    </div>
+  </div>
+
+  <div id="story-modal" class="product-modal">
+    <button class="close-btn" id="close-story">&times;</button>
+    <div class="pdp-container">
+      <div class="pdp-left">
+        <img src="assets/fashion.png" alt="Our Heritage">
+      </div>
+      <div class="pdp-right">
+        <h2 class="pdp-title" style="margin-bottom:1.5rem;">Our Heritage</h2>
+        <p class="pdp-desc" style="max-width:600px;">Founded on the belief that true value lies in endurance, NOIR & NOSTALGIA is dedicated to rescuing the timeless from the transient.<br><br>In a world obsessed with the newest and the fastest, we find solace in things that take time. Objects that have lived a life before reaching your hands—cameras that have captured forgotten memories, typewriters that have drafted unsent letters, and mechanical instruments that tick with the rhythm of centuries past.<br><br>We are not just selling products; we are curating artifacts of human craftsmanship. Welcome to our timeless curation.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="product-modal" class="product-modal">
+    <button class="close-btn" id="close-pdp">&times;</button>
+    <div class="pdp-container">
+      <div class="pdp-left">
+        <img id="pdp-image" src="" alt="Product Detail">
+      </div>
+      <div class="pdp-right">
+        <h2 id="pdp-title" class="pdp-title"></h2>
+        <p id="pdp-price" class="pdp-price"></p>
+        <p class="pdp-desc" id="pdp-desc"></p>
+        <div class="pdp-actions">
+          <button class="btn btn-primary" id="btn-add-pdp">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="custom-cursor"></div>
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js" defer></script>
+</body>
+</html>
