@@ -23,8 +23,8 @@
       NOIR &<br>NOSTALGIA
     </a>
     <div class="nav-right">
-      <a href="#" class="nav-link account-btn">Account</a>
-      <a href="#" class="nav-link cart-btn">Cart (0)</a>
+      <a href="#" class="nav-link account-btn" aria-haspopup="true">Account</a>
+      <a href="#" class="nav-link cart-btn" aria-haspopup="true">Cart (0)</a>
     </div>
   </nav>
 
@@ -110,7 +110,7 @@
   <div id="cart-sidebar" class="sidebar">
     <div class="sidebar-header">
       <h3>Your Cart</h3>
-      <button class="close-btn" id="close-cart">&times;</button>
+      <button class="close-btn" id="close-cart" aria-label="Close">&times;</button>
     </div>
     <div class="sidebar-content" id="cart-items" data-lenis-prevent="true">
       <p class="empty-msg">Your cart is empty.</p>
@@ -126,7 +126,7 @@
 
   <div id="account-modal" class="modal">
     <div class="modal-content">
-      <button class="close-btn" id="close-account">&times;</button>
+      <button class="close-btn" id="close-account" aria-label="Close">&times;</button>
       <h3>Sign In</h3>
       <p>Access your curated collection.</p>
       <form class="account-form">
@@ -141,7 +141,7 @@
   <div class="sidebar-overlay"></div>
   
   <div id="store-modal" class="product-modal" data-lenis-prevent="true">
-    <button class="close-btn" id="close-store" style="position: fixed; top: 2rem; right: 2rem; z-index: 10;">&times;</button>
+    <button class="close-btn" id="close-store" style="position: fixed; top: 2rem; right: 2rem; z-index: 10;" aria-label="Close">&times;</button>
     <div class="section-header">
       <h2 class="section-title">Full Collection</h2>
     </div>
@@ -151,7 +151,7 @@
   </div>
 
   <div id="story-modal" class="product-modal">
-    <button class="close-btn" id="close-story">&times;</button>
+    <button class="close-btn" id="close-story" aria-label="Close">&times;</button>
     <div class="pdp-container">
       <div class="pdp-left">
         <img src="assets/fashion.png" alt="Our Heritage">
@@ -163,8 +163,21 @@
     </div>
   </div>
 
+  <div id="journal-modal" class="product-modal">
+    <button class="close-btn" id="close-journal" aria-label="Close">&times;</button>
+    <div class="pdp-container">
+      <div class="pdp-left">
+        <img src="assets/journal_splash.png" alt="Journal Coming Soon">
+      </div>
+      <div class="pdp-right" style="display:flex; flex-direction:column; justify-content:center;">
+        <h2 class="pdp-title" style="margin-bottom:1.5rem;">The Journal</h2>
+        <p class="pdp-desc" style="max-width:600px;">A collection of thoughtful essays, interviews with artisans, and deep dives into the history of analog engineering.<br><br><b>Coming Winter 2026</b></p>
+      </div>
+    </div>
+  </div>
+
   <div id="product-modal" class="product-modal">
-    <button class="close-btn" id="close-pdp">&times;</button>
+    <button class="close-btn" id="close-pdp" aria-label="Close">&times;</button>
     <div class="pdp-container">
       <div class="pdp-left">
         <img id="pdp-image" src="" alt="Product Detail">

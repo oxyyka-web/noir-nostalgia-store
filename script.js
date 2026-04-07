@@ -75,6 +75,26 @@ let productsData = [
 ];
 
 // ============================================
+// UI FEEDBACK: Toasts
+// ============================================
+function showToast(msg) {
+    const container = document.getElementById('toast-container');
+    if (!container) return;
+    
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.innerText = msg;
+    
+    container.appendChild(toast);
+    
+    // Auto-remove after 3 seconds
+    setTimeout(() => {
+        toast.style.animation = 'slideDownFade 0.4s forwards';
+        setTimeout(() => toast.remove(), 400);
+    }, 2800);
+}
+
+// ============================================
 // LOAD PRODUCTS FROM SUPABASE
 // ============================================
 async function loadProducts() {
@@ -87,22 +107,26 @@ async function loadProducts() {
 
         if (error) {
             console.error('❌ Supabase fetch error:', error.message);
+            showToast('Failed to load products. Using local data.');
+            renderHomepageGrid();
+            renderStoreGrid();
             return; // Fallback to hardcoded
         }
 
         if (!data || data.length === 0) {
             console.warn('⚠️ No products in Supabase — using local data');
+            showToast('Failed to load products. Using local data.');
+            renderHomepageGrid();
+            renderStoreGrid();
             return;
         }
 
-        // Map Supabase columns to our internal format
-        // Supabase: id (uuid), name, price, image, description
-        // Local:    id, name, price, image, desc
+        // Map Supabase columns to our internal format with validation
         productsData = data.map(p => ({
             id: p.id,
-            name: p.name,
-            price: p.price,
-            image: p.image,
+            name: p.name || 'Unknown Product',
+            price: typeof p.price === 'number' ? p.price : 0,
+            image: p.image || 'assets/placeholder.png', // Needs a fallback image
             desc: p.description || ''
         }));
 
@@ -115,8 +139,32 @@ async function loadProducts() {
 
     } catch (err) {
         console.error('❌ Supabase connection failed:', err);
-        // Gracefully keep hardcoded data
+        showToast('Connection failed. Using local data.');
+        // Re-render local data as fallback to clear skeletons
+        renderHomepageGrid();
+        renderStoreGrid();
     }
+}
+
+// Render Skeleton Initial State
+function renderSkeletons() {
+    const skeletonHtml = Array(4).fill(0).map((_, i) => `
+        <div class="product-card skeleton d-delay-${i}">
+            <div class="product-inner">
+                <div class="product-img-wrapper"></div>
+                <div class="product-info">
+                    <span class="product-name"></span>
+                    <span class="product-price"></span>
+                </div>
+            </div>
+        </div>
+    `).join('');
+    
+    const homeGrid = document.getElementById('homepage-grid');
+    if (homeGrid) homeGrid.innerHTML = skeletonHtml;
+    
+    const storeGrid = document.getElementById('store-grid');
+    if (storeGrid) storeGrid.innerHTML = skeletonHtml;
 }
 
 // ============================================
@@ -339,25 +387,24 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     };
 
-    // Custom Cursor
+    // Custom Cursor with Event Delegation (Performance fix)
     const cursor = document.querySelector('.custom-cursor');
     if(cursor) {
         document.addEventListener('mousemove', (e) => {
             cursor.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0) translate(-50%, -50%)`;
         });
-        const addCursorHover = () => {
-            document.querySelectorAll('a, button, .product-card, .close-btn, .qty-btn, .remove-btn').forEach(el => {
-                el.removeEventListener('mouseenter', cursorEnter);
-                el.removeEventListener('mouseleave', cursorLeave);
-                el.addEventListener('mouseenter', cursorEnter);
-                el.addEventListener('mouseleave', cursorLeave);
-            });
-        };
-        const cursorEnter = () => cursor.classList.add('hover');
-        const cursorLeave = () => cursor.classList.remove('hover');
         
-        setInterval(addCursorHover, 1000);
-        addCursorHover();
+        document.addEventListener('mouseover', (e) => {
+            if (e.target.closest('a, button, .product-card, .close-btn, .qty-btn, .remove-btn')) {
+                cursor.classList.add('hover');
+            }
+        });
+        
+        document.addEventListener('mouseout', (e) => {
+            if (e.target.closest('a, button, .product-card, .close-btn, .qty-btn, .remove-btn')) {
+                cursor.classList.remove('hover');
+            }
+        });
     }
 
     const observerOptions = {
@@ -434,6 +481,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const productModal = document.getElementById('product-modal');
     const storyModal = document.getElementById('story-modal');
     const storeModal = document.getElementById('store-modal');
+    const journalModal = document.getElementById('journal-modal');
     const sidebarOverlay = document.querySelector('.sidebar-overlay');
     
     // Global Close All
@@ -443,6 +491,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if(productModal) productModal.classList.remove('active');
         if(storyModal) storyModal.classList.remove('active');
         if(storeModal) storeModal.classList.remove('active');
+        if(journalModal) journalModal.classList.remove('active');
         if(sidebarOverlay) sidebarOverlay.classList.remove('active');
     };
 
@@ -480,6 +529,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if(document.getElementById('close-cart')) document.getElementById('close-cart').addEventListener('click', closeAllModals);
     if(document.getElementById('close-pdp')) document.getElementById('close-pdp').addEventListener('click', closeAllModals);
     if(document.getElementById('close-story')) document.getElementById('close-story').addEventListener('click', closeAllModals);
+    if(document.getElementById('close-journal')) document.getElementById('close-journal').addEventListener('click', closeAllModals);
     if(sidebarOverlay) sidebarOverlay.addEventListener('click', closeAllModals);
 
     const storyBtn = document.querySelector('.story-btn');
@@ -597,9 +647,16 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.coming-soon-btn').forEach(btn => {
         btn.addEventListener('click', (e) => {
             e.preventDefault();
-            showToast('Feature coming soon');
+            const journalModal = document.getElementById('journal-modal');
+            if(journalModal) journalModal.classList.add('active');
         });
     });
+
+    // Journal Modal Close handler
+    const closeJournal = document.getElementById('close-journal');
+    if(closeJournal) {
+        closeJournal.addEventListener('click', closeAllModals);
+    }
 
     document.querySelectorAll('.story-btn-footer').forEach(btn => {
         btn.addEventListener('click', (e) => {
@@ -652,11 +709,12 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Initial render
-    renderHomepageGrid();
-    renderStoreGrid();
+    // Initial UI Setup
     updateCartDOM(); // initialize cart UI
+    
+    // Show Skeletons to prevent layout shift
+    renderSkeletons();
 
-    // Load products from Supabase (will re-render if successful)
+    // Load products from Supabase (will re-render if successful, or fallback)
     loadProducts();
 });
